@@ -24,6 +24,10 @@ cron に登録すると決まった時間に自動で再起動できる(`crontab
 ```
 # 毎日 5:00 に再起動
 0 5 * * * /home/ubuntu/discord-bot-lily/restart.sh >> /home/ubuntu/discord-bot-lily/restart.log 2>&1
+# サーバー自体が再起動したときも自動で起動
+@reboot sleep 30 && /home/ubuntu/discord-bot-lily/restart.sh >> /home/ubuntu/discord-bot-lily/restart.log 2>&1
 ```
+
+※ 既に別名の tmux セッションで bot を動かしている場合は、先にそれを止めてから `restart.sh` を使うこと(二重起動になる)。
 
 venv などで別の Python を使う場合は `PYTHON=/path/to/python` を先頭に付ける。
